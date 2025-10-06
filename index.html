@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FlapHouse Inventory System</title>
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@1/css/pico.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#004aad" />
+
+  <style>
+    body { padding: 1rem; }
+    nav a { cursor: pointer; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: 0.5rem; text-align: center; }
+    th { background: #f0f0f0; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+  </style>
+</head>
+<body>
+  <nav class="container-fluid">
+    <ul><li><strong>FlapHouse Inventory</strong></li></ul>
+    <ul>
+      <li><a onclick="showSection('dashboard')">Dashboard</a></li>
+      <li><a onclick="showSection('reports')">Reports</a></li>
+    </ul>
+  </nav>
+
+  <main class="container">
+    <!-- Dashboard -->
+    <div id="dashboard">
+      <section>
+        <hgroup>
+          <h2>Warehouse Inventory</h2>
+          <h3>Manage Stock</h3>
+        </hgroup>
+
+        <form id="addItemForm" class="grid-2">
+          <input list="productList" id="productName" placeholder="Product Name" required>
+          <datalist id="productList">
+            <option value="1.5 4 Core Flexiable Cable">
+<option value="1/2 Hp Motor">
+<option value="PLASTIC SHIMS 240 X 190 X 0.02 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.03 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.05 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.1 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.15 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.2 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.25 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.3 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.35 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.4 PVC">
+<option value="PLASTIC SHIMS 240 X 190 X 0.5 PVC">
+<option value="RUBBER RING 342 X 240 X 25 Nitrile">
+<option value="RUBBER RING 344 X 240 X 25 Nitrile">
+<option value="RUBBER RING 346 X 240 X 10 Nitrile">
+<option value="RUBBER RING 346 X 240 X 15 Nitrile">
+<option value="RUBBER RING 346 X 240 X 20 Nitrile">
+<option value="RUBBER RING 346 X 240 X 25 Nitrile">
+<option value="RUBBER RING 346 X 240 X 40 Nitrile">
+<option value="RUBBER RING 346 X 240 X 5 Nitrile">
+<option value="RUBBER RING 346 X 240 X 50 Nitrile">
+<option value="RUBBER RING 346 X 240 X 6 Nitrile">
+<option value="RUBBER RING 346 X 240 X 7 Nitrile">
+<option value="RUBBER RING 346 X 240 X 8 Nitrile">
+<option value="RUBBER RING 346 X 240 X 9 Nitrile">
+<option value="RUBBER RING 348 X 240 X 10 Nitrile">
+<option value="RUBBER RING 348 X 240 X 15 Nitrile">
+<option value="RUBBER RING 348 X 240 X 20 Nitrile">
+<option value="RUBBER RING 348 X 240 X 25 Nitrile">
+<option value="RUBBER RING 348 X 240 X 40 Nitrile">
+<option value="RUBBER RING 348 X 240 X 5 Nitrile">
+<option value="RUBBER RING 348 X 240 X 50 Nitrile">
+<option value="RUBBER RING 348 X 240 X 6 Nitrile">
+<option value="RUBBER RING 348 X 240 X 7 Nitrile">
+<option value="RUBBER RING 346 X 240 X 8 Nitrile">
+<option value="RUBBER RING 346 X 240 X 9 Nitrile">
+<option value="RUBBER RING 348 X 240 X 10 Nitrile">
+<option value="RUBBER RING 348 X 240 X 15 Nitrile">
+<option value="RUBBER RING 348 X 240 X 20 Nitrile">
+<option value="RUBBER RING 348 X 240 X 25 Nitrile">
+<option value="RUBBER RING 348 X 240 X 40 Nitrile">
+<option value="RUBBER RING 348 X 240 X 5 Nitrile">
+<option value="RUBBER RING 348 X 240 X 50 Nitrile">
+<option value="RUBBER RING 348 X 240 X 6 Nitrile">
+<option value="RUBBER RING 348 X 240 X 7 Nitrile">
+<option value="RUBBER RING 348 X 240 X 8 Nitrile">
+<option value="RUBBER RING 348 X 240 X 9 Nitrile">
+<option value="RUBBER RING 349.5 X 249.5 X 10mm">
+<option value="RUBBER RING 349.5 X 249.5 X 15mm">
+<option value="RUBBER RING 349.5 X 249.5 X 20mm">
+<option value="RUBBER RING 349.5 X 249.5 X 25mm">
+<option value="RUBBER RING 349.5 X 249.5 X 40mm">
+<option value="RUBBER RING 349.5 X 249.5 X 5mm">
+<option value="RUBBER RING 350 X 240 X 10 Nitrile">
+<option value="RUBBER RING 350 X 240 X 15 Nitrile">
+<option value="RUBBER RING 350 X 240 X 20 Nitrile">
+<option value="RUBBER RING 350 X 240 X 25 Nitrile">
+<option value="RUBBER RING 350 X 240 X 40 Nitrile">
+<option value="RUBBER RING 350 X 240 X 5 Nitrile">
+<option value="RUBBER RING 350 X 240 X 50 Nitrile">
+<option value="RUBBER RING 350 X 240 X 6 Nitrile">
+<option value="RUBBER RING 350 X 240 X 7 Nitrile">
+<option value="RUBBER RING 350 X 240 X 8 Nitrile">
+<option value="RUBBER RING 350 X 240 X 9 Nitrile">
+<option value="RUBBER RING 351 X 240 X 10 Nitrile">
+<option value="SLITTING CUTTER 350 X 190 X 10.0MM">
+<option value="SLITTING CUTTER 350 X 190 X 10 D2">
+<option value="SLITTING CUTTER 350 X 190 X 20 H 13(M)">
+<option value="SLITTING CUTTER 350 X 190 X 6.0MM">
+<option value="SPACER 240 X 190 X 1 EN31">
+<option value="SPACER 240 X 190 X 1.5 EN31">
+<option value="SPACER 240 X 190 X 10 EN31">
+<option value="SPACER 240 X 190 X 15 EN31">
+<option value="SPACER 240 X 190 X 2 EN31">
+<option value="SPACER 240 X 190 X 2.8 EN31">
+<option value="SPACER 240 X 190 X 2.85 EN31">
+<option value="SPACER 240 X 190 X 2.9 EN31">
+<option value="SPACER 240 X 190 X 2.95 EN31">
+<option value="SPACER 240 X 190 X 20 EN31">
+<option value="SPACER 240 X 190 X 25 EN31">
+<option value="SPACER 240 X 190 X 3 EN31">
+<option value="SPACER 240 X 190 X 3.05 EN31">
+<option value="SPACER 240 X 190 X 3.1 EN31">
+<option value="SPACER 240 X 190 X 3.15 EN31">
+<option value="SPACER 240 X 190 X 3.2 EN31">
+<option value="SPACER 240 X 190 X 3.25 EN31">
+<option value="SPACER 240 X 190 X 3.3 EN31">
+<option value="SPACER 240 X 190 X 40 EN31">
+<option value="SPACER 240 X 190 X 5 EN31">
+<option value="SPACER 240 X 190 X 50 EN31">
+<option value="2.5 4 Core Flexiable Cable">
+<option value="20mm GI PVC Pipe">
+<option value="Metal Saw 275*2*32 220T Saw Multiface">
+<option value="Metal Saw  275*2*32 240T Saw Multiface">
+<option value="Lay Flat Polytubing 30 Micron 70mm">
+<option value="Lay Flat Polytubing 40 Micron 100mm">
+<option value="Lay Flat Polytubing 50 Micron 100mm">
+<option value="Lay Flat Polytubing 50 Micron 115mm">
+<option value="Lay Flat Polytubing 50 Micron 135mm">
+<option value="Lay Flat Polytubing 50 Micron 185mm">
+<option value="Lay Flat Polytubing 50 Micron 260mm">
+<option value="Lay Flat Polytubing 50 Micron 35mm">
+<option value="Lay Flat Polytubing 50 Micron 40mm">
+<option value="Lay Flat Polytubing 50 Micron 60mm">
+<option value="Lay Flat Polytubing 50 Micron 70mm">
+<option value="Lay Flat Polytubing 50 Micron 95mm">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.02 MM CLEAR">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.03 MM CLEAR">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.036 MM CLEAR">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.05 MM BLUE">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.075 MM ORANGE">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.10 MM GREY">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.15 MM CLEAR">
+<option value="PLASTIC SHIMS 210 MM X 160 MM X 0.20 MM WHITE">
+<option value="Rubber Rolls 110 * 34 * 54.6 MM">
+<option value="Rubber Rolls 110 * 40 * 36 MM">
+<option value="Rubber Rolls 114 * 38 * 40 MM">
+<option value="Rubber Rolls 114 * 55 * 40 MM">
+<option value="Metal Saw 300 * 2 * 32 * 320T">
+<option value="Metal Saw 350 * 2.5 * 32 * 190T">
+<option value="Metal Saw  350*2*32 Z=220T">
+<option value="Metal Saw 350 * 2 * 32 * 320T">
+<option value="Metal Saw 350 * 2.5 * 32 * 320T">
+<option value="4SQMM x 3core submersible Flat cable FINOLEX">
+<option value="Metal Saw 400 * 2 * 32 * 320T">
+<option value="Metal Saw 400 * 2.5 * 32 * 250T">
+<option value="Metal Saw 400 * 2.5 * 32 * 320T">
+<option value="Metal Saw 450 * 3 * 32 * 300T">
+<option value="Stainless Steel 316L Filler Wire Rods">
+<option value="9-13a Rocker MCB  l&t">
+<option value="9-15a MN OVER LOAD RELAY l&t">
+<option value="Abrasive Belt 40*760mm Grit 120">
+<option value="Abrasive Belt 40*760mm Grit 240">
+<option value="Abrasive Belt 40*760mm Grit 320">
+<option value="Aluminium Oxide Abrasive Belt 50x2100 MM 100 Grit">
+<option value="Aluminium Oxide Abrasive Belt 50x2100 MM 120 Grit">
+<option value="Aluminium Oxide Abrasive Belt 50x2100 MM 180 Grit">
+<option value="Aluminium Oxide Abrasive Belt 50x2100 MM 320 Grit">
+<option value="ABB 26A Contactor 250V AC/DC">
+<option value="Adjustable Belts">
+<option value="Abrasive Wheel">
+<option value="Airway Cloth Buff HTR 12x1 Ply">
+<option value="Airway Cloth Buff YDR 12x1 Ply">
+<option value="Actylene Gas 40 Ltr 3 Kg">
+<option value="Flap Wheel 300 * 100 G100">
+<option value="Flap Wheel 300 * 100 G1000">
+<option value="Flap Wheel 300 * 100 G120">
+<option value="Flap Wheel 300 * 100 G1200">
+<option value="Flap Wheel 300 * 100 G180">
+<option value="Flap Wheel 300 * 36 * 100 G240">
+<option value="Flap Wheel 300 * 100 G320">
+<option value="Flap Wheel 300 * 100 G400">
+<option value="Flap Wheel 300 * 100 G600">
+<option value="Flap Wheel 300 * 100 G80">
+<option value="Flap Wheel 300 * 100 G800">
+<option value="Flap Wheel 300 * 150 * 100 G100">
+<option value="Flap Wheel 300 * 150 * 100 G120">
+<option value="Flap Wheel 300 * 150 * 100 G180">
+<option value="Flap Wheel 300 * 150 G240">
+<option value="Flap Wheel 300 * 150 G320">
+<option value="Flap Wheel 300 * 150 * 100 G80">
+<option value="Flap Wheel 300 * 15 G100">
+<option value="Flap Wheel 300 * 15 G1000">
+<option value="Flap Wheel 300 * 15 G120">
+<option value="Flap Wheel 300 * 15 G1200">
+<option value="Flap Wheel 300 * 15 G180">
+<option value="Flap Wheel 300 * 15 G240">
+<option value="Flap Wheel 300 * 15 G320">
+<option value="Flap Wheel 300 * 15 G400">
+<option value="Flap Wheel 300 * 15 G600">
+<option value="Flap Wheel 300 * 15 G80">
+<option value="Flap Wheel 300 * 15 G800">
+<option value="Flap Wheel 300 * 20 G100">
+<option value="Flap Wheel 300 * 20 G1000">
+<option value="Flap Wheel 300 * 20 G120">
+<option value="Flap Wheel 300 * 20 G1200">
+<option value="Flap Wheel 300 * 20 G180">
+<option value="Flap Wheel 300 * 20 G240">
+<option value="Flap Wheel 300 * 20 G320">
+<option value="Flap Wheel 300 * 20 G400">
+<option value="Flap Wheel 300 * 20 G600">
+<option value="Flap Wheel 300 * 20 G80">
+<option value="Flap Wheel 300 * 20 G800">
+<option value="Flap Wheel 300 * 25 G100">
+<option value="Flap Wheel 300 * 25 G1000">
+<option value="Flap Wheel 300 * 25 G120">
+<option value="Flap Wheel 300 * 25 G1200">
+<option value="Flap Wheel 300 * 25 G180">
+<option value="Flap Wheel 300 * 25 G240">
+<option value="Flap Wheel 300 * 25 G320">
+<option value="Flap Wheel 300 * 25 G400">
+<option value="Flap Wheel 300 * 25 G600">
+<option value="Flap Wheel 300 * 25 G80">
+<option value="Flap Wheel 300 * 25 G800">
+<option value="Flap Wheel 300 * 30 G100">
+<option value="Flap Wheel 300 * 30 G1000">
+<option value="Flap Wheel 300 * 30 G120">
+<option value="Flap Wheel 300 * 30 G1200">
+<option value="Flap Wheel 300 * 30 G180">
+<option value="Flap Wheel 300 * 30 G240">
+<option value="Flap Wheel 300 * 30 G320">
+<option value="Flap Wheel 300 * 30 G400">
+<option value="Flap Wheel 300 * 30 G600">
+<option value="Flap Wheel 300 * 30 G80">
+<option value="Flap Wheel 300 * 30 G800">
+<option value="Flap Wheel 300 * 40 G100">
+<option value="Flap Wheel 300 * 40 G1000">
+<option value="Flap Wheel 300 * 40 G120">
+<option value="Flap Wheel 300 * 40 G1200">
+<option value="Flap Wheel 300 * 40 G180">
+<option value="Flap Wheel 300 * 40 G240">
+<option value="Flap Wheel 300 * 40 G320">
+<option value="Flap Wheel 300 * 40 G400">
+<option value="Flap Wheel 300 * 40 G600">
+<option value="Flap Wheel 300 * 40 G80">
+<option value="Flap Wheel 300 * 40 G800">
+<option value="Flap Wheel 300 * 50 G100">
+<option value="Flap Wheel 300 * 50 G1000">
+<option value="Flap Wheel 300 * 50 G120">
+<option value="Flap Wheel 300 * 50 G1200">
+<option value="Flap Wheel 300 * 50 G180">
+<option value="Flap Wheel 300 * 50 G240">
+<option value="Flap Wheel 300 * 50 G320">
+<option value="Flap Wheel 300 * 50 G400">
+<option value="Flap Wheel 300 * 50 G600">
+<option value="Flap Wheel 300 * 50 G80">
+<option value="Flap Wheel 300 * 50 G800">
+<option value="Flap Wheel 300 * 60 G100">
+<option value="Flap Wheel 300 * 60 G1000">
+<option value="Flap Wheel 300 * 60 G120">
+<option value="Flap Wheel 300 * 60 G1200">
+<option value="Flap Wheel 300 * 60 G180">
+<option value="Flap Wheel 300 * 60 G320">
+<option value="Flap Wheel 300 * 60 G400">
+<option value="Flap Wheel 300 * 60 G600">
+<option value="Flap Wheel 300 * 60 G80">
+<option value="Flap Wheel 300 * 60 G800">
+<option value="Flap Wheel 300 * 75 G1000">
+<option value="Flap Wheel 300 * 75 G120">
+<option value="Flap Wheel 300 * 75 G1200">
+<option value="Flap Wheel 300 * 75 G180">
+<option value="Flap Wheel 300 * 75 G240">
+<option value="Flap Wheel 300 * 75 G320">
+<option value="Flap Wheel 300 * 75 G400">
+<option value="Flap Wheel 300 * 75 G600">
+<option value="Flap Wheel 300 * 75 G80">
+<option value="Flap Wheel 300 * 75 G800">
+<option value="Flap Wheel 300 * 80 G100">
+<option value="Flap Wheel 300 * 80 G1000">
+<option value="Flap Wheel 300 * 80 G120">
+<option value="Flap Wheel 300 * 80 G1200">
+<option value="Flap Wheel 300 * 80 G180">
+<option value="Flap Wheel 300 * 80 G240">
+<option value="Flap Wheel 300 * 80 G320">
+<option value="Flap Wheel 300 * 80 G400">
+<option value="Flap Wheel 300 * 80 G600">
+<option value="Flap Wheel 300 * 80 G80">
+<option value="Flap Wheel 300 * 80 G800">
+<option value="Flap Wheel 350 * 127 * 30 G100">
+<option value="Flap Wheel 350 * 127 * 50 G100">
+<option value="Flap Wheel 350 * 127 * 50 G80">
+<option value="Flap Wheel 350 * 127 * 80 G100">
+<option value="Flap Wheel 350 * 30 G1000">
+<option value="Flap Wheel 350 * 30 G1200">
+<option value="Flap Wheel 350 * 35 G1000">
+<option value="Flap Wheel 350 * 35 G1200">
+<option value="Flap Wheel 350 * 35 G800">
+<option value="Flap Wheel 350 * 40 G1000">
+<option value="Flap Wheel 350 * 40 G1200">
+<option value="Flap Wheel 350 * 45 G1000">
+<option value="Flap Wheel 350 * 45 G1200">
+<option value="Flap Wheel 350 * 45 G800">
+<option value="Flap Wheel 350 * 50 G1000">
+<option value="Flap Wheel 350 * 50 G1200">
+<option value="Flap Wheel 350 * 55 G1000">
+<option value="Flap Wheel 350 * 55 G1200">
+<option value="Flap Wheel 350 * 55 G800">
+<option value="Flap Wheel 350 * 80 G1000">
+<option value="Flap Wheel 350 * 80 G1200">
+<option value="Flap Wheel 350 * 85 G1000">
+<option value="Flap Wheel 350 * 85 G1200">
+<option value="Flap Wheel 350 * 85 G800">
+<option value="Alox Compound">
+<option value="Argon">
+<option value="Argon 40Ltr">
+<option value="Armiture Short">
+<option value="AssetItem">
+<option value="Airflow Wheel 300 * 40 * 36">
+<option value="Bearing Run 1010M">
+<option value="Bearing 30203 Taper">
+<option value="Bearing 30205">
+<option value="Bearing 30206">
+<option value="Bearing 30208 - Mill Gearbox Taper">
+<option value="Bearing 30305">
+<option value="Bearing 32207">
+<option value="Bearing 32911 - Mill Gearbox Taper">
+<option value="Bearing 51102">
+<option value="Bearing 51103">
+<option value="Bearing 51104">
+<option value="Bearing 51105">
+<option value="Bearing 6004">
+<option value="Bearing 6005">
+<option value="Bearing 6201">
+<option value="Bearing 6202">
+<option value="Bearing 6203">
+<option value="Bearing 6205">
+<option value="Bearing 6206">
+<option value="Bearing 6207">
+<option value="Bearing 6208">
+<option value="Bearing 6209">
+<option value="Bearing 6210">
+<option value="Bearing 6306">
+<option value="Bearing 6307">
+<option value="Bearing 6308">
+<option value="Bearing 6406">
+<option value="Brass Brazing Rod 2.5mm">
+<option value="Bias Cloth Buffing Wheel 300 x38mm">
+<option value="Red Buffing Wheel 4.5"">
+<option value="Blade Master">
+<option value="Bearing NA4913">
+<option value="Bearing NK60/25A">
+<option value="Bearing NU2208 EM">
+<option value="Bearing Puller 3 Legs Big">
+<option value="Backing Pad 4.5"">
+<option value="Backing Pad 5"">
+<option value="Backing Pad 6"">
+<option value="Blue Polishing Compound">
+<option value="Backing Pad PVC 4.5" (114mm)">
+<option value="Bead Removal PLC Control Card">
+<option value="Band Saw Blades">
+<option value="BOPP Tape">
+<option value="Buff Wheel 12x 12mm">
+<option value="Buff Wheel 12x 25mm">
+<option value="Buff Wheel 12x 50mm">
+<option value="Carbite Bit">
+<option value="C1">
+<option value="Coilet 2.4">
+<option value="Coilet 3.2mm">
+<option value="Coilet 3.2 body">
+<option value="Coilet 3.2mm WP18">
+<option value="C94">
+<option value="Cooperweld Argon Regulator">
+<option value="Carbon Brush (hand grinder)">
+<option value="Cutting Disk 115x3mm">
+<option value="Cutting Disk 180x3mm">
+<option value="Cotton Buffing Wheel 300x50ply">
+<option value="ABB CA4 10 AUG CONTACT BLOCK AF09 AF96">
+<option value="Cutting Blade  Master 20032T220">
+<option value="Cutting Blade  Master 20032T300">
+<option value="Cutting Blade  Master 28032T300">
+<option value="CNC cutter blade(RCGX0907)">
+<option value="Carton Box White 270 X 270 X 930 MM">
+<option value="Carton Box White 290 X 290 X 980 mm">
+<option value="Cotton Buff White 300 * 16Ply * 127">
+<option value="Cotton Buff White 350 * 16Ply * 127">
+<option value="Cotton Buff Yellow 300 * 16Ply * 127">
+<option value="Cotton Buff Yellow  350 * 16Ply * 127">
+<option value="Cloth Buff YDR 12x60">
+<option value="Cutting Disk 115x1mm">
+<option value="Cutting Disk 180x6mm">
+<option value="Makita 14" Cutting Disk">
+<option value="Cobolt Drill Bits 5mm">
+<option value="Cobolt Drill Bits 6mm">
+<option value="Cobolt Drill Bits 8mm">
+<option value="Conversion Flanges 36mm Bore">
+<option value="Cotton Army/Denim Wheel 300x36x25mm">
+<option value="Cotton Army/Denim Wheel 350x36x25mm">
+<option value="Cloth Jute Wheel 350x12x36">
+<option value="Copper Nosel 2.4mm">
+<option value="Copper Nosel 3.2mm">
+<option value="Ceramic Nosel 4.0">
+<option value="Ceramic Nosel 5.0">
+<option value="Ceramic Nosel 6.0">
+<option value="Cutting Oil">
+<option value="Coolant Pump">
+<option value="Cotton Rag">
+<option value="Circular Saw">
+<option value="Cloth Soft 350x36x13mm">
+<option value="Corrugated Sisal Buff 300x36x3ply">
+<option value="Corrugated Sisal Buff 300x36x3Ply Red">
+<option value="DNM K15 X SHIM, TOP CLAMP AND SCREW">
+<option value="Cotton Stitched Hard Wheel 350x36x12">
+<option value="VNM K16 X SHIM, TOP CLAMP AND SCREW">
+<option value="Cable Tie 200MM">
+<option value="CNC tool holder(CRDCN2525M-RX0907)">
+<option value="CASTOR WHEEL H/D 2"">
+<option value="Cloth Wheel 300 * 16Ply * 127">
+<option value="Cloth White Wheel 350x12x36">
+<option value="Face Mask">
+<option value="Double Socket 13 A">
+<option value="double socket 13A">
+<option value="Ear Plug">
+<option value="Emergency Switch">
+<option value="Fin 40 - 12.7">
+<option value="Fin 40 - 19.05">
+<option value="Fin 40 - 25.4">
+<option value="Fin 60 - 50.8">
+<option value="Flap Disk 4.5" (115x22) P100">
+<option value="Flap Disk 4.5" (115x22) P120">
+<option value="Flap Disk 4.5" (115x22) P240">
+<option value="Flap Disk 4.5" (115x22) P320">
+<option value="Flap Disk 4.5" (115x22) P60">
+<option value="Flap Disk 4.5" (115x22) P80">
+<option value="White Wool Felt Disc 4.5"">
+<option value="Filament Tape 1" x 50m">
+<option value="Filament Tape 2" x 50m">
+<option value="Fix Bolt 10mm Fastner">
+<option value="Grinding Blade 152x25x1.2">
+<option value="Grinding Blade 152x25x1.4">
+<option value="Grinding Blade 152x25x1.6">
+<option value="Grinding Blade 152*25*1.8">
+<option value="Grinding Blade 152x25x2">
+<option value="GI Fittings">
+<option value="GI Bolt">
+<option value="GI Bolt Nut 16X75">
+<option value="Green Strap 16mm">
+<option value="Green Polishing Compound">
+<option value="Grey Polishing Compound">
+<option value="Green Strap 16mm">
+<option value="Grub Screw 6X25">
+<option value="GRINDING WHEELS AA46/54 K5V8 400x127x50">
+<option value="16 X 16 SIL X BIB HOLDER">
+<option value="16 X 16 SIR X BIB HOLDER">
+<option value="20 X 20 CCMT 0.9 X R X BIB HOLDER">
+<option value="25 X 25 DNM K15 X SX HOLDER">
+<option value="25 X 25 VNM K16 X R X HOLDER">
+<option value="25 X 25 SE LEFT THREADING X SLX HOLDER">
+<option value="Haxo Blade">
+<option value="Hand Gloves Dotted">
+<option value="Hand Gloves Welding">
+<option value="Hand Gloves Welding Red">
+<option value="Highfin">
+<option value="Hydraulic Pump Big">
+<option value="Hydraulic Pump Small">
+<option value="HSS Metal Saw 450 * 32 * 2.5">
+<option value="INSERT 16ER AG60">
+<option value="INSERT 16IR AG55">
+<option value="INSERT 16 NR AG60">
+<option value="INSERT VNMG160408-SM FM3125">
+<option value="INSERT DCMT11T308-GM FP4125">
+<option value="Insulation Tape">
+<option value="Jute Wheel (madras) 300mm x 7ply">
+<option value="Jute Yellow Wheel 350x15x36">
+<option value="Lifting Belt 1 Ton">
+<option value="Lifting Belt 10 Ton">
+<option value="Lashing Belt 25mm">
+<option value="Lashing Belt 50mm">
+<option value="Lashing Belt 75mm">
+<option value="Laser Label FIS A4 96.5 x 33.8mm No.16">
+<option value="Lusterlime">
+<option value="MS Allen Bolt Nut 12X50">
+<option value="MS Allen Bolt Nut 16X100">
+<option value="Metal Clip 19mm">
+<option value="Metal Clip 32mm">
+<option value="MCB 10 Amp">
+<option value="MCB 16Amp 3P">
+<option value="MCB 25Amp 4P">
+<option value="MCB 32Amp 3P">
+<option value="Argon 96% Hydrogen 4% 1 x16Cylinder">
+<option value="MNX32 CONTACTOR 220V l&t">
+<option value="MNX32 CONTACTOR 415V l&t">
+<option value="Mis Office Item">
+<option value="Masking Paper Tape">
+<option value="M.SEAL 100GM">
+<option value="Metal Strip 19mm">
+<option value="Metal Strip 32mm">
+<option value="MS Allen Bolt M5X130">
+<option value="MS Allen Bolt M5X80">
+<option value="MS Welding Rod 2.5">
+<option value="MS Welding Rod 3.2">
+<option value="Measuring Tape 5mtr">
+<option value="MEASURING TAPE7.5 MTR">
+<option value="Nitrogen Cylinder">
+<option value="Pneumatic Elbow 8MM">
+<option value="Nitrogen 1 x 16 Cylinder">
+<option value="Nylon Rope">
+<option value="On Delay Timer 120DT4">
+<option value="OLDWelding Rod 3.2">
+<option value="Orange Polish Wax">
+<option value="O ring">
+<option value="Oil Seal 30*10*5">
+<option value="Oil Seal 45*55*10">
+<option value="Oxygen">
+<option value="Parting Blade 3X17X150">
+<option value="PVC BOX FOR NC PUSH SWITCH">
+<option value="Paper Core 203mm ID X 3mm X 914mm">
+<option value="Pleated Cotton Buff 300x36x 32ply">
+<option value="Paper Edge 50x5mm X 1m">
+<option value="Polykraft Moistuer Barrier">
+<option value="Shaft for SHS/RHS Polish Machine">
+<option value="Adjustable Shaft 400mm for SHS/RHS Polish Line">
+<option value="Polish Paper 6" 120Grit">
+<option value="Polish Paper 6" 220Grit">
+<option value="Polish Paper 6" 320Grit">
+<option value="Pink Polishing Compound">
+<option value="Polish Paper Roll 120">
+<option value="Polish Paper Roll 150">
+<option value="Polish Paper Roll 2" 220">
+<option value="Polish Paper Roll 320">
+<option value="Polish Paper Roll 4" 220">
+<option value="Polish Paper Roll 80">
+<option value="Pnematic Strapping Machine Part A19018">
+<option value="Polysurlyn Mositure Barrier Film">
+<option value="PVC Coolant Hose (value type) 1/2" x 18"">
+<option value="Polypropolyne Wooven Fabric 140cm x roll">
+<option value="Roll Fins 12.7">
+<option value="Roll Fins 15.9">
+<option value="Roll Fins 19.05">
+<option value="Roll Fins 25.4">
+<option value="Roll Fins 38.1">
+<option value="Roll Fins 50.8">
+<option value="Roll Forming Oil">
+<option value="RED NC PUSH SWITCH">
+<option value="Rubber Wheels 109x37x103">
+<option value="Rubber Wheels 109x37x37">
+<option value="Rubber Wheels 113x40x36">
+<option value="Slitting 1 - Oil Seal  100 x 45 x 125">
+<option value="Slitting 1 - Oil Seal  110 x 60 x 135">
+<option value="Slitting 1 - Oil Seal  125 x 60 x 135">
+<option value="Slitting 1 - Oil Seal  125 x 63 x 700">
+<option value="Slitting 1 - Oil Seal  160 x 63 x 150">
+<option value="Slitting 1 - Oil Seal  160 x 63 x 95">
+<option value="Slitting 1 - Oil Seal  50 x 30 x 100">
+<option value="Slitting 1 - Oil Seal  50 x 30 x 125">
+<option value="Slitting 1 - Oil Seal  50 x 30 x 300">
+<option value="Slitting 1 - Oil Seal  50 x 30 x 70">
+<option value="Slitting 1 - Oil Seal  63 x 36 x 400">
+<option value="Slitting 1 - Oil Seal  63 x 36 x 980">
+<option value="Slitting 1 - Oil Seal  63 x 40 x 75">
+<option value="Slitting 1 - Oil Seal  63 x 45 x 250">
+<option value="Slitting 1 - Oil Seal  70 x 40 x 300">
+<option value="Slitting 1 - Oil Seal  70 x 40 x 350">
+<option value="Slitting 1 - Oil Seal  70 x 50 x 50">
+<option value="Slitting 1 - Oil Seal  80 x 45 x 300">
+<option value="Slitting 1 - Oil Seal  80 x 45 x 400">
+<option value="Safety Shoes">
+<option value="Sisal Buffing Wheel 300x38mm Orange">
+<option value="Sisal Buff 300x36x9ply Red">
+<option value="Sisal Cloth Wheel Stitched 350x36x15mm">
+<option value="Sisal Cloth Wheel Stitched 350x36x15mm CSX">
+<option value="Sanding Disk P120">
+<option value="Sanding Disk P60">
+<option value="Sisal Disc Buff 300x36x9ply Blue">
+<option value="Sanding Disk P80">
+<option value="Stretch Film 100mm">
+<option value="Stretch Film Clear">
+<option value="Sisal Treated Hard 350x36x13mm">
+<option value="Single Socket 13 A">
+<option value="S.S. Welding Rod 2.5 308">
+<option value="S.S. Welding Rod 3.2 308">
+<option value="Sisal Wheel Red 300 * 4Ply * 127">
+<option value="Sisal Wheel Red 350 * 4Ply * 127">
+<option value="CCMT0.9 X TIPS">
+<option value="Taper Drill Bit 16mm">
+<option value="Taper Drill Bit 20mm">
+<option value="Taper Drill Bit Sleeve">
+<option value="DNMG15 X TIPS">
+<option value="Thinner">
+<option value="3MM SI LEFT X THR">
+<option value="3MM SI RIGHT X THR">
+<option value="Thermal Overload Relay MN2 9.0-15.0 A UPTO 500V 50/60 Hz">
+<option value="Part on cutting head after motor on hydraulic unit of cutting machine">
+<option value="Universal Shaft">
+<option value="Tungstun Rod 2.4">
+<option value="Tungstun Rod 3.2">
+<option value="VNMG16 TIPS">
+<option value="UV+OV+SPP+NL MAC04D0100">
+<option value="V BELT B33">
+<option value="V BELT B34">
+<option value="V BELT B35">
+<option value="V BELT B36">
+<option value="V BELT B37">
+<option value="V BELT 42">
+<option value="V BELT B43">
+<option value="V BELT B52">
+<option value="V BELT B53">
+<option value="V BELT B54">
+<option value="V BELT B56">
+<option value="V BELT B57">
+<option value="V-BELT A/13">
+<option value="V BELT X36">
+<option value="Ventilated Cotton Buff 300x36x32">
+<option value="Volax">
+<option value="Velcro Sanding Disk 4.5" 100Grit">
+<option value="Velcro Sanding Disk 4.5" 120Grit">
+<option value="Velcro Sanding Disk 4.5" 220Grit">
+<option value="Velcro Sanding Disk 4.5" 240Grit">
+<option value="Velcro Sanding Disk 4.5" 320Grit">
+<option value="Velcro Sanding Disk 5" 120Grit">
+<option value="Velcro Sanding Disk 5" 220Grit">
+<option value="Velcro Sanding Disk 4.5" 60Grit">
+<option value="Velcro Sanding Disk 4.5" 80Grit">
+<option value="Welding Cable">
+<option value="Wood Cutting Saw">
+<option value="Wooven Synthetic Felt Grade  SE240XEFS Thk 6mm x 490 x 1430 mm">
+<option value="Welding Glass Black">
+<option value="Welding Glass White">
+<option value="Wheel Madras 12 x 8 ply">
+<option value="Wooden Pallet">
+<option value="White Polishing Compound">
+<option value="White Polish Wax">
+<option value="Welding Torch">
+<option value="Welding Torch P26-U-Shaped (Weld Shear Machine)">
+<option value="Weldin Torch UT-630 WP-12 (2mtr)">
+<option value="Weldin Torch WS-500 WP-18 (2mtr)">
+<option value="Whitewood 1x4x13ft">
+<option value="Nitrogen">
+<option value="Yellow Strap 16mm">
+          </datalist>
+
+          <input list="areaList" id="area" placeholder="Area" required>
+          <datalist id="areaList">
+            <option value="Polish Consumable Release">
+            <option value="Maintenance Consumable Release">
+            <option value="Housekeeping Consumable Release">
+            <option value="Packing Consumable Release">
+            <option value="Mill Consumable Release">
+          </datalist>
+
+          <select id="issuedFrom" required>
+           <option value="Main">Main</option>
+            <option value="Stores">Stores</option>
+          </select>
+
+          <input type="number" id="quantity" placeholder="Quantity" min="1" required>
+          <input type="text" id="receivablePerson" placeholder="Receivable Person" required>
+
+          <button type="submit" id="saveBtn">Save Item</button>
+        </form>
+
+        <h3>Current Stock</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Area</th>
+              <th>Issued From</th>
+              <th>Receivable Person</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="inventoryTable"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <!-- Reports -->
+    <div id="reports" style="display:none;">
+      <section>
+        <hgroup>
+          <h2>Reports</h2>
+          <h3>Summary View</h3>
+        </hgroup>
+
+        <input type="text" id="searchInput" placeholder="Search by Product or Area" onkeyup="filterReport()" />
+
+        <table>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Quantity</th>
+              <th>Area</th>
+              <th>Issued From</th>
+              <th>Receivable Person</th>
+            </tr>
+          </thead>
+          <tbody id="reportTable"></tbody>
+        </table>
+
+        <button onclick="exportExcel()">Export to Excel</button>
+      </section>
+    </div>
+  </main>
+
+  <footer class="container">
+    <small><a href="#">ASCEND METALS LLC.</a> • <a href="#">Support</a></small>
+  </footer>
+
+  <script>
+    // Register Service Worker
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("service-worker.js")
+        .then(() => console.log("✅ Service Worker Registered"))
+        .catch(err => console.error("❌ SW registration failed:", err));
+    }
+
+    // Local Storage Inventory
+    let inventory = JSON.parse(localStorage.getItem("inventoryData") || "[]");
+
+    // Form Submit Event (Save Button)
+    document.getElementById("addItemForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const product = document.getElementById("productName").value.trim();
+      const quantity = document.getElementById("quantity").value.trim();
+      const area = document.getElementById("area").value.trim();
+      const issuedFrom = document.getElementById("issuedFrom").value.trim();
+      const receivablePerson = document.getElementById("receivablePerson").value.trim();
+
+      if (!product || !quantity || !area || !issuedFrom || !receivablePerson) {
+        alert("⚠️ Please fill out all fields.");
+        return;
+      }
+
+      const newItem = { product, quantity, area, issuedFrom, receivablePerson };
+      inventory.push(newItem);
+      localStorage.setItem("inventoryData", JSON.stringify(inventory));
+
+      renderInventory();
+      this.reset();
+    });
+
+    // Render Inventory Table
+    function renderInventory() {
+      const table = document.getElementById("inventoryTable");
+      table.innerHTML = "";
+      inventory.forEach((item, index) => {
+        table.innerHTML += `
+          <tr>
+            <td>${item.product}</td>
+            <td>${item.quantity}</td>
+            <td>${item.area}</td>
+            <td>${item.issuedFrom}</td>
+            <td>${item.receivablePerson}</td>
+            <td><button onclick="deleteItem(${index})">🗑️</button></td>
+          </tr>`;
+      });
+    }
+
+    // Delete Item
+    function deleteItem(index) {
+      if (confirm("Delete this entry?")) {
+        inventory.splice(index, 1);
+        localStorage.setItem("inventoryData", JSON.stringify(inventory));
+        renderInventory();
+      }
+    }
+
+    // Show Section (Dashboard / Reports)
+    function showSection(section) {
+      document.getElementById("dashboard").style.display = (section === "dashboard") ? "block" : "none";
+      document.getElementById("reports").style.display = (section === "reports") ? "block" : "none";
+      if (section === "reports") renderReports();
+    }
+
+    // Render Reports Table
+    function renderReports() {
+      const table = document.getElementById("reportTable");
+      table.innerHTML = "";
+      inventory.forEach(item => {
+        table.innerHTML += `
+          <tr>
+            <td>${item.product}</td>
+            <td>${item.quantity}</td>
+            <td>${item.area}</td>
+            <td>${item.issuedFrom}</td>
+            <td>${item.receivablePerson}</td>
+          </tr>`;
+      });
+    }
+
+    // Filter in Reports
+    function filterReport() {
+      const search = document.getElementById("searchInput").value.toLowerCase();
+      const table = document.getElementById("reportTable");
+      table.innerHTML = "";
+      inventory
+        .filter(item => item.product.toLowerCase().includes(search) || item.area.toLowerCase().includes(search))
+        .forEach(item => {
+          table.innerHTML += `
+            <tr>
+              <td>${item.product}</td>
+              <td>${item.quantity}</td>
+              <td>${item.area}</td>
+              <td>${item.issuedFrom}</td>
+              <td>${item.receivablePerson}</td>
+            </tr>`;
+        });
+    }
+
+    // Export to Excel
+    function exportExcel() {
+      const ws = XLSX.utils.json_to_sheet(inventory);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, "Inventory Report");
+      XLSX.writeFile(wb, "Inventory_Report.xlsx");
+    }
+
+    renderInventory();
+  </script>
+</body>
+</html>
